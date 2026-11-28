@@ -1,6 +1,6 @@
 import BandButton from "./BandButton";
-import SoloButton from "./SoloButton";
-import MuteButton from "./MuteButton";
+import InSoloButton from "./InSoloButton";
+import InMuteButton from "./InMuteButton";
 
 interface InBandProps {
   BandID: number;
@@ -27,8 +27,8 @@ const InBand = ({ BandID }: InBandProps) => {
           <BandButton title="VO2"></BandButton>
           <BandButton title="VO3"></BandButton>
           <BandButton title="VO4"></BandButton>
-          <SoloButton title=""></SoloButton>
-          <MuteButton BandID={BandID}></MuteButton>
+          <InSoloButton BandID={BandID}></InSoloButton>
+          <InMuteButton BandID={BandID}></InMuteButton>
         </div>
       </div>
     </div>

@@ -4,6 +4,7 @@ Deps
 -NPM
 -Rust
 -Pipewire
+-pulseaudio-utils
 -sudo apt install libwebkit2gtk-4.1-dev \
  build-essential \
  curl \

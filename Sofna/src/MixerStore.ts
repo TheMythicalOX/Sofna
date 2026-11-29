@@ -6,6 +6,8 @@ interface MixerStore {
   inSoloed: boolean[];
   outMuted: boolean[];
   outSoloed: boolean[];
+  inputs: string[];
+  outputs: string[];
 
   toggleRoute: (inID: number, outID: number) => void;
   toggleInMute: (inID: number) => void;
@@ -22,6 +24,18 @@ export const useMixerStore = create<MixerStore>((set) => ({
 
   outMuted: Array(8).fill(false),
   outSoloed: Array(8).fill(false),
+
+  inputs: ["N/A", "N/A", "N/A", "N/A", "v-in-1", "v-in-2", "v-in-3", "v-in-4"],
+  outputs: [
+    "N/A",
+    "N/A",
+    "N/A",
+    "N/A",
+    "v-out-1",
+    "v-out-2",
+    "v-out-3",
+    "v-out-4",
+  ],
 
   toggleRoute: (inID, outID) =>
     set((state) => ({

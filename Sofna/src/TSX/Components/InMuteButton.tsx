@@ -11,16 +11,7 @@ const InMuteButton = ({ BandID }: BandButtonProps) => {
   const isMuted = useMixerStore((state) => state.inMuted[BandID]);
   const toggleMuted = useMixerStore((state) => state.toggleInMute);
 
-  const inputs = [
-    "N/A",
-    "N/A",
-    "N/A",
-    "N/A",
-    "v-in-1",
-    "v-in-2",
-    "v-in-3",
-    "v-in-4",
-  ];
+  const inputs = useMixerStore((state) => state.inputs);
 
   async function handleToggleMute() {
     try {

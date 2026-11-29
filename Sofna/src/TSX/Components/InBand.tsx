@@ -42,14 +42,14 @@ const InBand = ({ BandID }: InBandProps) => {
           className="[-webkit-appearance:slider-vertical] h-[90%] w-full m-auto"
         />
         <div className="h-[95%] bg-blue-950 grid grid-rows-10">
-          <BandButton title="HO1"></BandButton>
-          <BandButton title="HO2"></BandButton>
-          <BandButton title="HO3"></BandButton>
-          <BandButton title="HO4"></BandButton>
-          <BandButton title="VO1"></BandButton>
-          <BandButton title="VO2"></BandButton>
-          <BandButton title="VO3"></BandButton>
-          <BandButton title="VO4"></BandButton>
+          <BandButton OutID={0} BandID={BandID}></BandButton>
+          <BandButton OutID={1} BandID={BandID}></BandButton>
+          <BandButton OutID={2} BandID={BandID}></BandButton>
+          <BandButton OutID={3} BandID={BandID}></BandButton>
+          <BandButton OutID={4} BandID={BandID}></BandButton>
+          <BandButton OutID={5} BandID={BandID}></BandButton>
+          <BandButton OutID={6} BandID={BandID}></BandButton>
+          <BandButton OutID={7} BandID={BandID}></BandButton>
           <InSoloButton BandID={BandID}></InSoloButton>
           <InMuteButton BandID={BandID}></InMuteButton>
         </div>

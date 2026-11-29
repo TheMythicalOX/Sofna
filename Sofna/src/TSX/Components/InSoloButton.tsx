@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMixerStore } from "../../MixerStore";
+import { invoke } from "@tauri-apps/api/core";
 
 interface InSoloButtonProps {
   BandID: number;
@@ -7,7 +8,18 @@ interface InSoloButtonProps {
 
 const InSoloButton = ({ BandID }: InSoloButtonProps) => {
   const isSoloed = useMixerStore((state) => state.inSoloed);
+  const isMuted = useMixerStore((state) => state.inMuted);
   const toggleSoloed = useMixerStore((state) => state.toggleInSolo);
+  const inputs = useMixerStore((state) => state.inputs);
+
+  async function handleToggleMute(ID: number) {
+    try {
+      await invoke("mute_input", { nodeId: inputs[ID] });
+      console.log("Toggled Mute!");
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  }
 
   const OnButtonClick = () => {
     let i = 0;
@@ -22,6 +34,22 @@ const InSoloButton = ({ BandID }: InSoloButtonProps) => {
       setButtonColor("bg-yellow-700");
     } else {
       setButtonColor("bg-stone-700");
+    }
+
+    for (let i: number = 0; i <= 7; i++) {
+      if (inputs[i] != "N/A") {
+        if (isSoloed) {
+          if (!isMuted[i] && i !== BandID) {
+            handleToggleMute(i);
+          } else if (i === BandID && isMuted[i]) {
+            handleToggleMute(i);
+          }
+        } else {
+          if (!isMuted) {
+            handleToggleMute(i);
+          }
+        }
+      }
     }
   };
 

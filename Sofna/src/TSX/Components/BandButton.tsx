@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useMixerStore } from "../../MixerStore";
 import { invoke } from "@tauri-apps/api/core";
 
@@ -14,15 +14,12 @@ const bandButton = ({ OutID, BandID }: BandButtonProps) => {
   const toggleRoute = useMixerStore((state) => state.toggleRoute);
 
   async function handleConnect(type: "connect_ports" | "disconnect_ports") {
+    console.log("HANDLECONNECT TYPE: " + type);
+
     try {
       await invoke(type, {
-        outputPort: `${inputs[BandID]}:monitor_FL`,
-        inputPort: `${outputs[OutID]}:playback_FL`,
-      });
-
-      await invoke(type, {
-        outputPort: `${inputs[BandID]}:monitor_FR`,
-        inputPort: `${outputs[OutID]}:playback_FR`,
+        outputPort: `${inputs[BandID]}`,
+        inputPort: `${outputs[OutID]}`,
       });
       console.log("Toggled Connection!");
     } catch (error) {
@@ -46,21 +43,6 @@ const bandButton = ({ OutID, BandID }: BandButtonProps) => {
       }
     }
   };
-
-  useEffect(() => {
-    if (routing[BandID][OutID]) {
-      setButtonColor("bg-green-700");
-    } else {
-      setButtonColor("bg-stone-700");
-    }
-    if (inputs[BandID] !== "N/A" && outputs[OutID] !== "N/A") {
-      if (routing[BandID][OutID]) {
-        handleConnect("connect_ports");
-      } else {
-        handleConnect("disconnect_ports");
-      }
-    }
-  });
 
   const [buttonColor, setButtonColor] = useState("bg-stone-700");
   const bandButtons = `m-auto border rounded-md w-[85%] text-center text-stone-300 ${buttonColor}`;

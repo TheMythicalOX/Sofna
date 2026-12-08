@@ -53,6 +53,13 @@ const bandButton = ({ OutID, BandID }: BandButtonProps) => {
     } else {
       setButtonColor("bg-stone-700");
     }
+    if (inputs[BandID] !== "N/A" && outputs[OutID] !== "N/A") {
+      if (routing[BandID][OutID]) {
+        handleConnect("connect_ports");
+      } else {
+        handleConnect("disconnect_ports");
+      }
+    }
   });
 
   const [buttonColor, setButtonColor] = useState("bg-stone-700");
